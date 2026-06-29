@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday</title>
+
+
+<style>
+
+
+*{
+box-sizing:border-box;
+}
+
+
+body{
+
+margin:0;
+
+height:100vh;
+
+overflow:hidden;
+
+font-family:Arial,sans-serif;
+
+
+background:
+
+radial-gradient(circle at top,
+#a9af70,
+#586237);
+
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+
+
+
+.circle{
+
+position:absolute;
+
+border-radius:50%;
+
+background:rgba(255,240,170,.15);
+
+}
+
+
+.c1{
+
+width:350px;
+height:350px;
+
+top:-120px;
+left:-100px;
+
+}
+
+
+.c2{
+
+width:300px;
+height:300px;
+
+right:-100px;
+bottom:-80px;
+
+}
+
+
+
+
+
+.container{
+
+
+width:100%;
+
+height:100vh;
+
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+justify-content:center;
+
+
+position:relative;
+
+
+}
+
+
+
+
+
+/* СВЕТЯЩИЕСЯ БУКВЫ */
+
+
+.title{
+
+display:flex;
+
+justify-content:center;
+
+gap:6px;
+
+}
+
+
+
+.balloon{
+
+
+font-size:60px;
+
+font-weight:900;
+
+
+color:#fff1a8;
+
+
+
+text-shadow:
+
+
+0 0 8px #fff6c4,
+
+0 0 20px #e8d47a,
+
+0 0 40px #ffe27a,
+
+
+0 5px 0 #97884d,
+
+0 12px 25px rgba(0,0,0,.5);
+
+
+animation:
+
+float 3s infinite ease-in-out,
+
+glow 2s infinite alternate;
+
+
+}
+
+
+
+@keyframes float{
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+
+
+@keyframes glow{
+
+
+from{
+
+filter:
+
+drop-shadow(0 0 8px #ffe27a);
+
+}
+
+
+to{
+
+filter:
+
+drop-shadow(0 0 35px #fff2a0);
+
+}
+
+
+}
+
+
+
+
+
+
+.text{
+
+
+margin-top:10px;
+
+
+color:#fff5d0;
+
+
+font-size:18px;
+
+
+letter-spacing:2px;
+
+
+text-align:center;
+
+
+}
+
+
+
+
+
+/* БУКЕТ 5+4 */
+
+
+.bouquet{
+
+
+width:850px;
+
+
+height:330px;
+
+
+margin-top:20px;
+
+
+display:flex;
+
+
+flex-wrap:wrap;
+
+
+justify-content:center;
+
+
+align-content:center;
+
+
+gap:18px;
+
+
+}
+
+
+
+
+.flower{
+
+
+width:140px;
+
+height:140px;
+
+
+position:relative;
+
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+
+transition:.4s;
+
+
+}
+
+
+
+.flower:hover{
+
+transform:scale(1.12);
+
+}
+
+
+
+
+
+.petals{
+
+
+position:absolute;
+
+
+width:145px;
+
+
+height:145px;
+
+
+border-radius:50%;
+
+
+
+background:
+
+
+repeating-conic-gradient(
+
+#fff5d0 0deg,
+
+#fff5d0 12deg,
+
+transparent 12deg,
+
+transparent 24deg
+
+);
+
+
+
+filter:
+
+drop-shadow(0 10px 15px rgba(0,0,0,.3));
+
+
+}
+
+
+
+
+
+.photo{
+
+
+width:90px;
+
+height:90px;
+
+
+border-radius:50%;
+
+
+object-fit:cover;
+
+
+border:6px solid #d5c476;
+
+
+z-index:2;
+
+
+
+box-shadow:
+
+
+0 8px 25px rgba(0,0,0,.45);
+
+
+}
+
+
+
+
+/* первое фото */
+
+
+.main{
+
+
+transform:scale(1.2);
+
+}
+
+
+
+.main .photo{
+
+
+width:105px;
+
+height:105px;
+
+
+border-color:#f0d060;
+
+
+
+box-shadow:
+
+
+0 0 35px rgba(255,215,0,.7),
+
+0 8px 25px rgba(0,0,0,.4);
+
+
+}
+
+
+
+
+/* зелень */
+
+
+.bouquet:after{
+
+
+content:"";
+
+
+position:absolute;
+
+
+bottom:-35px;
+
+
+width:420px;
+
+
+height:80px;
+
+
+
+background:
+
+radial-gradient(
+
+ellipse,
+
+#687342,
+
+transparent 70%
+
+);
+
+
+}
+
+
+
+
+
+/* звезды */
+
+
+.stars{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+overflow:hidden;
+
+}
+
+
+.star{
+
+position:absolute;
+
+width:4px;
+
+height:4px;
+
+background:white;
+
+border-radius:50%;
+
+
+animation:twinkle 2s infinite alternate;
+
+}
+
+
+@keyframes twinkle{
+
+from{
+
+opacity:.2;
+
+}
+
+
+to{
+
+opacity:1;
+
+}
+
+}
+
+
+
+
+@media(max-width:900px){
+
+
+.balloon{
+
+font-size:35px;
+
+}
+
+
+.bouquet{
+
+transform:scale(.65);
+
+}
+
+
+}
+
+
+
+
+
+</style>
+
+</head>
+
+
+
+
+<body>
+
+
+
+<div class="stars" id="stars"></div>
+
+
+<div class="circle c1"></div>
+
+<div class="circle c2"></div>
+
+
+
+
+<div class="container">
+
+
+
+
+
+
+<div class="title">
+
+
+<div class="balloon">H</div>
+<div class="balloon">A</div>
+<div class="balloon">P</div>
+<div class="balloon">P</div>
+<div class="balloon">Y</div>
+
+
+</div>
+
+
+
+
+
+<div class="title">
+
+
+<div class="balloon">B</div>
+<div class="balloon">I</div>
+<div class="balloon">R</div>
+<div class="balloon">T</div>
+<div class="balloon">H</div>
+<div class="balloon">D</div>
+<div class="balloon">A</div>
+<div class="balloon">Y</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="text">
+
+С ДНЁМ РОЖДЕНИЯ ИЛЬЯ!
+
+<br>
+
+Пусть каждый день приносит счастье и успех
+
+</div>
+
+
+
+
+
+
+
+<div class="bouquet">
+
+
+
+
+
+<div class="flower main">
+
+<div class="petals"></div>
+
+<img class="photo" src="https://i.pinimg.com/1200x/e1/76/be/e176beb08961885b42d2753d9637b79d.jpg">
+
+</div>
+
+
+
+
+<div class="flower">
+
+<div class="petals"></div>
+
+<img class="photo" src="https://i.pinimg.com/1200x/23/06/28/2306286b34ce9932fa49c2d423ec15a1.jpg">
+
+</div>
+
+
+
+
+<div class="flower">
+
+<div class="petals"></div>
+
+<img class="photo" src="https://i.pinimg.com/1200x/35/0a/bd/350abd6c2827f0fceae37d61bc286fe8.jpg">
+
+</div>
+
+
+
+
+<div class="flower">
+
+<div class="petals"></div>
+
+<img class="photo" src="https://i.pinimg.com/1200x/84/8b/f2/848bf2fdc88aaa4c46841564768ed4f3.jpg">
+
+</div>
+
+
+
+
+<div class="flower">
+
+<div class="petals"></div>
+
+<img class="photo" src="https://i.pinimg.com/1200x/bd/e9/37/bde93741510d17b4db3dd76e5cfec0c1.jpg">
+
+</div>
+
+
+
+
+<div class="flower">
+
+<div class="petals"></div>
+
+<img class="photo" src="https://i.pinimg.com/1200x/19/c2/b7/19c2b7148f78307539844ff9286df02e.jpg">
+
+</div>
+
+
+
+
+<div class="flower">
+
+<div class="petals"></div>
+
+<img class="photo" src="https://i.pinimg.com/1200x/ae/ed/dc/aeeddc69b2377cf8c7b504a42aa2645f.jpg">
+
+</div>
+
+
+
+
+<div class="flower">
+
+<div class="petals"></div>
+
+<img class="photo" src="https://i.pinimg.com/1200x/39/5a/4d/395a4d2a5e96c682fe55fcfa1ba83196.jpg">
+
+</div>
+
+
+
+
+<div class="flower">
+
+<div class="petals"></div>
+
+<img class="photo" src="https://i.pinimg.com/1200x/2b/14/51/2b14511a4b6ff5106561fc3e1777e210.jpg">
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+for(let i=0;i<50;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.left=Math.random()*100+"%";
+
+s.style.top=Math.random()*100+"%";
+
+s.style.animationDelay=Math.random()*3+"s";
+
+
+document.getElementById("stars").appendChild(s);
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>
